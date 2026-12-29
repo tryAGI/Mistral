@@ -333,6 +333,13 @@ public partial class MistralClient : Meai.IChatClient
                 request.ResponseFormat = new ResponseFormat
                 {
                     Type = ResponseFormats.JsonSchema,
+                    JsonSchema = new JsonSchema
+                    {
+                        Name = jsonFormat.SchemaName ?? "response",
+                        Description = jsonFormat.SchemaDescription,
+                        SchemaDefinition = schema,
+                        Strict = true,
+                    },
                 };
             }
             else
